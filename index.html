@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Shahrukh Uddin | Data Analyst Portfolio</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --tableau: #e97627;
+      --powerbi: #a16207;
+      --excel: #107c41;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 4rem 1.5rem;
+      text-align: center;
+    }
+    header h1 { font-size: 2.2rem; margin-bottom: 0.5rem; }
+    header p { color: #cbd5e1; max-width: 650px; margin: 0 auto 1.5rem; }
+    .links a {
+      display: inline-block;
+      margin: 0.35rem;
+      padding: 0.55rem 1.1rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .links a.secondary { background: #1e293b; border: 1px solid #334155; }
+    main { max-width: 1050px; margin: 2.5rem auto; padding: 0 1.5rem; }
+    h2 {
+      font-size: 1.4rem;
+      margin: 2.5rem 0 1.2rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--border);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .card img {
+      width: 100%;
+      height: 185px;
+      object-fit: cover;
+      background: #e2e8f0;
+    }
+    .card-body { padding: 1.25rem; flex: 1; display: flex; flex-direction: column; }
+    .tag {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.6rem;
+      text-transform: uppercase;
+    }
+    .tag.tableau { background: #fff7ed; color: var(--tableau); border: 1px solid #fed7aa; }
+    .tag.powerbi { background: #fefce8; color: var(--powerbi); border: 1px solid #fef08a; }
+    .tag.excel { background: #ecfdf5; color: var(--excel); border: 1px solid #a7f3d0; }
+    .card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .card p { font-size: 0.92rem; color: var(--muted); flex: 1; margin-bottom: 1rem; }
+    .card a.btn {
+      text-align: center;
+      padding: 0.6rem;
+      background: #0f172a;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    footer {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Muhammad Shahrukh Uddin</h1>
+    <p>Data Analyst | Tableau, Power BI, SQL, Python &amp; Excel — Turning raw datasets into clear, decision-ready visual stories.</p>
+    <div class="links">
+      <a href="https://public.tableau.com/app/profile/muhammad.shahrukh1237" target="_blank" rel="noopener">Tableau Public</a>
+      <a href="https://www.linkedin.com/in/muhammad-shahrukh-77209128a/" target="_blank" rel="noopener" class="secondary">LinkedIn</a>
+      <a href="https://github.com/SH-AH-RU-KH" target="_blank" rel="noopener" class="secondary">GitHub</a>
+    </div>
+  </header>
+
+  <main>
+    <h2>Tableau &amp; #DataFam Visualizations</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="images/call-operations-tableau.png" alt="Executive Call Operations Dashboard" />
+        <div class="card-body">
+          <span class="tag tableau">Tableau Public</span>
+          <h3>Executive Call Operations &amp; Revenue Risk Dashboard</h3>
+          <p>Analyzes outbound call operations, conversion bottlenecks, and revenue risk indicators to surface actionable operational improvements.</p>
+          <a href="https://public.tableau.com/app/profile/muhammad.shahrukh1237" target="_blank" rel="noopener" class="btn">View Interactive Viz</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="images/makeover-monday-1.png" alt="Makeover Monday Redesign" />
+        <div class="card-body">
+          <span class="tag tableau">Makeover Monday</span>
+          <h3>Weekly #MakeoverMonday Redesign (Coming Soon)</h3>
+          <p>Reimagining public charts with clearer visual hierarchy, focused KPIs, and downloadable Tableau Public workbooks.</p>
+          <a href="https://public.tableau.com/app/profile/muhammad.shahrukh1237" target="_blank" rel="noopener" class="btn">Explore on Tableau Public</a>
+        </div>
+      </div>
+    </div>
+
+    <h2>Power BI &amp; Excel Business Intelligence</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="images/amazon-sales-powerbi.png" alt="Amazon Sales Analysis Power BI" />
+        <div class="card-body">
+          <span class="tag powerbi">Power BI</span>
+          <h3>Amazon E-Commerce Sales &amp; Product Performance</h3>
+          <p>3-page interactive report featuring Sales/Units bookmark toggles, visual product catalog slicers, fulfillment status filters, and regional breakdowns.</p>
+          <a href="https://github.com/SH-AH-RU-KH" target="_blank" rel="noopener" class="btn">View Repo &amp; .pbix</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="images/executive-summary-powerbi.png" alt="Power BI Executive Summary" />
+        <div class="card-body">
+          <span class="tag powerbi">Power BI</span>
+          <h3>Executive Summary &amp; KPI Performance Report</h3>
+          <p>Multi-page BI report built with custom JSON theming, DAX variance measures, bookmark states, and dedicated page navigators.</p>
+          <a href="https://github.com/SH-AH-RU-KH" target="_blank" rel="noopener" class="btn">View Project</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="images/coffee-sales-excel.png" alt="Coffee Sales Excel Dashboard" />
+        <div class="card-body">
+          <span class="tag excel">Microsoft Excel</span>
+          <h3>Interactive Coffee Sales Analytics Dashboard</h3>
+          <p>Dynamic Excel dashboard utilizing PivotTables, slicers, and timeline controls to track revenue trends, roast preferences, and store performance.</p>
+          <a href="https://github.com/SH-AH-RU-KH" target="_blank" rel="noopener" class="btn">View Project</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Built with GitHub Pages &bull; Muhammad Shahrukh Uddin
+  </footer>
+
+</body>
+</html>
