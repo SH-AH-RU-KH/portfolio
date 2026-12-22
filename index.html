@@ -1,182 +1,609 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Muhammad Shahrukh Uddin | Data Analyst Portfolio</title>
+  <title>Muhammad Shahrukh Uddin | Data Analyst &amp; Visual Storyteller</title>
   <style>
     :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --surface-alt: #f4f4f5;
+      --text: #09090b;
+      --muted: #52525b;
+      --border: #e4e4e7;
       --accent: #0284c7;
       --tableau: #e97627;
-      --powerbi: #a16207;
-      --excel: #107c41;
-      --border: #e2e8f0;
+      --tableau-bg: #fff7ed;
+      --powerbi: #b45309;
+      --powerbi-bg: #fefce8;
+      --excel: #15803d;
+      --excel-bg: #f0fdf4;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
     }
+
+    [data-theme="dark"] {
+      --bg: #09090b;
+      --surface: #121215;
+      --surface-alt: #18181b;
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --border: #27272a;
+      --accent: #38bdf8;
+      --tableau: #fb923c;
+      --tableau-bg: rgba(233, 118, 39, 0.14);
+      --powerbi: #facc15;
+      --powerbi-bg: rgba(250, 204, 21, 0.12);
+      --excel: #4ade80;
+      --excel-bg: rgba(74, 222, 128, 0.12);
+      --shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      transition: background 0.25s, color 0.25s;
     }
-    header {
-      background: #0f172a;
-      color: #ffffff;
-      padding: 4rem 1.5rem;
-      text-align: center;
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
+
+    /* TOP NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
     }
-    header h1 { font-size: 2.2rem; margin-bottom: 0.5rem; }
-    header p { color: #cbd5e1; max-width: 650px; margin: 0 auto 1.5rem; }
-    .links a {
-      display: inline-block;
-      margin: 0.35rem;
-      padding: 0.55rem 1.1rem;
-      border-radius: 6px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-      background: var(--accent);
-      color: #ffffff;
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
     }
-    .links a.secondary { background: #1e293b; border: 1px solid #334155; }
-    main { max-width: 1050px; margin: 2.5rem auto; padding: 0 1.5rem; }
-    h2 {
-      font-size: 1.4rem;
-      margin: 2.5rem 0 1.2rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 2px solid var(--border);
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.5rem;
-    }
-    .card {
-      background: var(--card);
+    .brand { font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em; }
+    .brand span { color: var(--tableau); }
+    .nav-actions { display: flex; gap: 0.6rem; align-items: center; }
+    .theme-btn {
+      background: var(--surface);
       border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* BENTO HERO */
+    .hero-bento {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 1.25rem;
+      margin: 2rem 0 2.5rem;
+    }
+    .bento-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tableau);
+      background: var(--tableau-bg);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+    .hero-bento h1 {
+      font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.9rem;
+    }
+    .hero-bento p { color: var(--muted); font-size: 1rem; max-width: 58ch; margin-bottom: 1.5rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.65rem 1.15rem;
       border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface-alt);
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .btn.primary {
+      background: var(--tableau);
+      color: #ffffff;
+      border-color: var(--tableau);
+    }
+
+    /* RIGHT HERO CREDENTIAL STACK */
+    .side-stack { display: flex; flex-direction: column; gap: 1.25rem; }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+    .stat-tile {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+    .stat-tile strong { display: block; font-size: 1.35rem; letter-spacing: -0.02em; }
+    .stat-tile span { font-size: 0.8rem; color: var(--muted); }
+    .pill-list { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.75rem; }
+    .pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.28rem 0.65rem;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    /* FILTER BAR */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .section-header h2 { font-size: 1.45rem; letter-spacing: -0.02em; }
+    .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .filter-btn {
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    /* PROJECT BENTO GRID */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 3rem;
+    }
+    .project-card {
+      grid-column: span 6;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      box-shadow: var(--shadow);
+      transition: transform 0.2s, border-color 0.2s;
     }
-    .card img {
+    .project-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .project-card.featured { grid-column: span 12; display: grid; grid-template-columns: 1.15fr 1fr; }
+    .project-card.hidden { display: none; }
+
+    /* VISUAL THUMBNAIL + FALLBACK */
+    .thumb-wrap {
+      position: relative;
+      min-height: 215px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .project-card.featured .thumb-wrap { border-bottom: none; border-right: 1px solid var(--border); min-height: 280px; }
+    .thumb-wrap img {
       width: 100%;
-      height: 185px;
+      height: 100%;
       object-fit: cover;
-      background: #e2e8f0;
+      position: relative;
+      z-index: 2;
     }
-    .card-body { padding: 1.25rem; flex: 1; display: flex; flex-direction: column; }
-    .tag {
-      display: inline-block;
-      width: fit-content;
-      font-size: 0.75rem;
+    .svg-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      text-align: center;
+      z-index: 1;
+    }
+    .svg-fallback svg { width: 100%; max-width: 240px; height: 95px; margin-bottom: 0.65rem; }
+    .svg-fallback span { font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+
+    .card-content { padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; }
+    .badge-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
+    .badge {
+      font-size: 0.74rem;
       font-weight: 700;
-      padding: 0.2rem 0.6rem;
-      border-radius: 4px;
-      margin-bottom: 0.6rem;
-      text-transform: uppercase;
-    }
-    .tag.tableau { background: #fff7ed; color: var(--tableau); border: 1px solid #fed7aa; }
-    .tag.powerbi { background: #fefce8; color: var(--powerbi); border: 1px solid #fef08a; }
-    .tag.excel { background: #ecfdf5; color: var(--excel); border: 1px solid #a7f3d0; }
-    .card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
-    .card p { font-size: 0.92rem; color: var(--muted); flex: 1; margin-bottom: 1rem; }
-    .card a.btn {
-      text-align: center;
-      padding: 0.6rem;
-      background: #0f172a;
-      color: #ffffff;
-      text-decoration: none;
+      padding: 0.25rem 0.65rem;
       border-radius: 6px;
-      font-size: 0.88rem;
-      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
+    .badge.tableau { background: var(--tableau-bg); color: var(--tableau); }
+    .badge.powerbi { background: var(--powerbi-bg); color: var(--powerbi); }
+    .badge.excel { background: var(--excel-bg); color: var(--excel); }
+    .card-content h3 { font-size: 1.18rem; letter-spacing: -0.01em; margin-bottom: 0.55rem; }
+    .card-content p { font-size: 0.92rem; color: var(--muted); margin-bottom: 1.25rem; }
+    .card-footer { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+
+    /* CREDENTIALS BAR */
+    .creds-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-bottom: 3.5rem;
+    }
+    .cred-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem;
+    }
+    .cred-card small { color: var(--accent); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; }
+    .cred-card h4 { font-size: 0.98rem; margin: 0.25rem 0; }
+    .cred-card p { font-size: 0.83rem; color: var(--muted); }
+
+    /* MODAL */
+    dialog {
+      margin: auto;
+      max-width: 560px;
+      width: 92%;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface);
+      color: var(--text);
+      padding: 1.75rem;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.35);
+    }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(4px); }
+    dialog h3 { margin-bottom: 0.6rem; font-size: 1.3rem; }
+    dialog p { color: var(--muted); font-size: 0.94rem; margin-bottom: 1rem; }
+    dialog ul { padding-left: 1.2rem; margin-bottom: 1.35rem; color: var(--text); font-size: 0.9rem; }
+    dialog li { margin-bottom: 0.4rem; }
+
     footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
       text-align: center;
-      padding: 2.5rem 1rem;
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 840px) {
+      .hero-bento, .project-card.featured { grid-template-columns: 1fr; }
+      .project-card { grid-column: span 12; }
+      .project-card.featured .thumb-wrap { border-right: none; border-bottom: 1px solid var(--border); }
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <h1>Muhammad Shahrukh Uddin</h1>
-    <p>Data Analyst | Tableau, Power BI, SQL, Python &amp; Excel — Turning raw datasets into clear, decision-ready visual stories.</p>
-    <div class="links">
-      <a href="https://public.tableau.com/app/profile/muhammad.shahrukh1237" target="_blank" rel="noopener">Tableau Public</a>
-      <a href="https://www.linkedin.com/in/muhammad-shahrukh-77209128a/" target="_blank" rel="noopener" class="secondary">LinkedIn</a>
-      <a href="https://github.com/SH-AH-RU-KH" target="_blank" rel="noopener" class="secondary">GitHub</a>
-    </div>
-  </header>
-
-  <main>
-    <h2>Tableau &amp; #DataFam Visualizations</h2>
-    <div class="grid">
-      <div class="card">
-        <img src="images/call-operations-tableau.png" alt="Executive Call Operations Dashboard" />
-        <div class="card-body">
-          <span class="tag tableau">Tableau Public</span>
-          <h3>Executive Call Operations &amp; Revenue Risk Dashboard</h3>
-          <p>Analyzes outbound call operations, conversion bottlenecks, and revenue risk indicators to surface actionable operational improvements.</p>
-          <a href="https://public.tableau.com/app/profile/muhammad.shahrukh1237" target="_blank" rel="noopener" class="btn">View Interactive Viz</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <img src="images/makeover-monday-1.png" alt="Makeover Monday Redesign" />
-        <div class="card-body">
-          <span class="tag tableau">Makeover Monday</span>
-          <h3>Weekly #MakeoverMonday Redesign (Coming Soon)</h3>
-          <p>Reimagining public charts with clearer visual hierarchy, focused KPIs, and downloadable Tableau Public workbooks.</p>
-          <a href="https://public.tableau.com/app/profile/muhammad.shahrukh1237" target="_blank" rel="noopener" class="btn">Explore on Tableau Public</a>
-        </div>
+  <nav>
+    <div class="container nav-inner">
+      <div class="brand">Shahrukh<span>.viz</span></div>
+      <div class="nav-actions">
+        <a href="https://public.tableau.com/app/profile/muhammad.shahrukh1237" target="_blank" rel="noopener" class="btn primary">Tableau Public</a>
+        <button class="theme-btn" id="themeToggle" aria-label="Toggle color theme">Dark Mode</button>
       </div>
     </div>
+  </nav>
 
-    <h2>Power BI &amp; Excel Business Intelligence</h2>
-    <div class="grid">
-      <div class="card">
-        <img src="images/amazon-sales-powerbi.png" alt="Amazon Sales Analysis Power BI" />
-        <div class="card-body">
-          <span class="tag powerbi">Power BI</span>
-          <h3>Amazon E-Commerce Sales &amp; Product Performance</h3>
-          <p>3-page interactive report featuring Sales/Units bookmark toggles, visual product catalog slicers, fulfillment status filters, and regional breakdowns.</p>
-          <a href="https://github.com/SH-AH-RU-KH" target="_blank" rel="noopener" class="btn">View Repo &amp; .pbix</a>
+  <main class="container">
+    <!-- BENTO HERO -->
+    <section class="hero-bento">
+      <div class="bento-box">
+        <div class="eyebrow">#DataFam &bull; Data Analytics &amp; BI</div>
+        <h1>Muhammad Shahrukh Uddin</h1>
+        <p>Turning complex operational and commercial datasets into high-clarity Tableau stories, Power BI executive models, and automated Excel reporting systems.</p>
+        <div class="cta-row">
+          <a href="https://public.tableau.com/app/profile/muhammad.shahrukh1237" target="_blank" rel="noopener" class="btn primary">Explore Tableau Public</a>
+          <a href="https://www.linkedin.com/in/muhammad-shahrukh-77209128a/" target="_blank" rel="noopener" class="btn">LinkedIn</a>
+          <a href="https://github.com/SH-AH-RU-KH" target="_blank" rel="noopener" class="btn">GitHub</a>
         </div>
       </div>
 
-      <div class="card">
-        <img src="images/executive-summary-powerbi.png" alt="Power BI Executive Summary" />
-        <div class="card-body">
-          <span class="tag powerbi">Power BI</span>
-          <h3>Executive Summary &amp; KPI Performance Report</h3>
-          <p>Multi-page BI report built with custom JSON theming, DAX variance measures, bookmark states, and dedicated page navigators.</p>
-          <a href="https://github.com/SH-AH-RU-KH" target="_blank" rel="noopener" class="btn">View Project</a>
+      <div class="side-stack">
+        <div class="bento-box" style="padding: 1.4rem;">
+          <div class="stat-grid">
+            <div class="stat-tile">
+              <strong>CVE</strong>
+              <span>Karachi.AI Certified Viz Expert</span>
+            </div>
+            <div class="stat-tile">
+              <strong>5+ BI</strong>
+              <span>End-to-End Dashboards</span>
+            </div>
+          </div>
+          <div class="pill-list">
+            <span class="pill">Tableau</span>
+            <span class="pill">Power BI (DAX)</span>
+            <span class="pill">SQL</span>
+            <span class="pill">Python</span>
+            <span class="pill">Excel</span>
+            <span class="pill">Data Modeling</span>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="card">
-        <img src="images/coffee-sales-excel.png" alt="Coffee Sales Excel Dashboard" />
-        <div class="card-body">
-          <span class="tag excel">Microsoft Excel</span>
-          <h3>Interactive Coffee Sales Analytics Dashboard</h3>
-          <p>Dynamic Excel dashboard utilizing PivotTables, slicers, and timeline controls to track revenue trends, roast preferences, and store performance.</p>
-          <a href="https://github.com/SH-AH-RU-KH" target="_blank" rel="noopener" class="btn">View Project</a>
-        </div>
+    <!-- FILTERABLE PROJECTS -->
+    <div class="section-header">
+      <h2>Featured Dashboards &amp; Case Studies</h2>
+      <div class="filters" role="group" aria-label="Filter projects by tool">
+        <button class="filter-btn active" data-filter="all">All Work</button>
+        <button class="filter-btn" data-filter="tableau">Tableau</button>
+        <button class="filter-btn" data-filter="powerbi">Power BI</button>
+        <button class="filter-btn" data-filter="excel">Excel</button>
       </div>
     </div>
+
+    <section class="projects-grid">
+      <!-- FLAGSHIP FEATURED CARD -->
+      <article class="project-card featured" data-category="tableau">
+        <div class="thumb-wrap">
+          <img src="images/call-operations-tableau.png" alt="Executive Call Operations Dashboard" onerror="this.style.display='none'" />
+          <div class="svg-fallback">
+            <svg viewBox="0 0 240 90" fill="none">
+              <rect x="8" y="45" width="24" height="35" rx="4" fill="#e97627" opacity="0.4"/>
+              <rect x="42" y="28" width="24" height="52" rx="4" fill="#e97627" opacity="0.7"/>
+              <rect x="76" y="15" width="24" height="65" rx="4" fill="#e97627"/>
+              <path d="M120 65 L150 42 L180 48 L225 18" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+            <span>Tableau Public Interactive Dashboard</span>
+          </div>
+        </div>
+        <div class="card-content">
+          <div>
+            <div class="badge-row">
+              <span class="badge tableau">Tableau Public &bull; Flagship</span>
+            </div>
+            <h3>Executive Call Operations &amp; Revenue Risk Dashboard</h3>
+            <p>Built from real outbound operational patterns to isolate conversion bottlenecks, agent shift drop-offs, and revenue-at-risk segments in one executive view.</p>
+          </div>
+          <div class="card-footer">
+            <a href="https://public.tableau.com/app/profile/muhammad.shahrukh1237" target="_blank" rel="noopener" class="btn primary">Launch Interactive Viz</a>
+            <button class="btn" onclick="openModal('callops')">Case Study Notes</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- MAKEOVER MONDAY -->
+      <article class="project-card" data-category="tableau">
+        <div class="thumb-wrap">
+          <img src="images/makeover-monday-1.png" alt="Makeover Monday Redesign" onerror="this.style.display='none'" />
+          <div class="svg-fallback">
+            <svg viewBox="0 0 240 90" fill="none">
+              <circle cx="75" cy="45" r="28" stroke="#e97627" stroke-width="8" stroke-dasharray="120 60"/>
+              <rect x="125" y="25" width="95" height="10" rx="5" fill="#e97627"/>
+              <rect x="125" y="43" width="70" height="10" rx="5" fill="#e97627" opacity="0.6"/>
+              <rect x="125" y="61" width="82" height="10" rx="5" fill="#e97627" opacity="0.35"/>
+            </svg>
+            <span>#MakeoverMonday Series</span>
+          </div>
+        </div>
+        <div class="card-content">
+          <div>
+            <div class="badge-row"><span class="badge tableau">Tableau &bull; #DataFam</span></div>
+            <h3>Weekly #MakeoverMonday Visual Redesigns</h3>
+            <p>Iterative public chart makeovers focused on decluttering visual noise, tightening KPI hierarchy, and publishing clean workbooks for the Tableau community.</p>
+          </div>
+          <div class="card-footer">
+            <a href="https://public.tableau.com/app/profile/muhammad.shahrukh1237" target="_blank" rel="noopener" class="btn">View on Tableau Public</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- POWER BI AMAZON -->
+      <article class="project-card" data-category="powerbi">
+        <div class="thumb-wrap">
+          <img src="images/amazon-sales-powerbi.png" alt="Amazon Sales Analysis Power BI" onerror="this.style.display='none'" />
+          <div class="svg-fallback">
+            <svg viewBox="0 0 240 90" fill="none">
+              <rect x="20" y="50" width="28" height="30" rx="4" fill="#eab308" opacity="0.5"/>
+              <rect x="60" y="30" width="28" height="50" rx="4" fill="#eab308" opacity="0.8"/>
+              <rect x="100" y="18" width="28" height="62" rx="4" fill="#eab308"/>
+              <rect x="145" y="22" width="75" height="24" rx="6" fill="#eab308" opacity="0.25"/>
+              <rect x="145" y="54" width="75" height="24" rx="6" fill="#eab308" opacity="0.25"/>
+            </svg>
+            <span>Power BI 3-Page Report</span>
+          </div>
+        </div>
+        <div class="card-content">
+          <div>
+            <div class="badge-row"><span class="badge powerbi">Power BI &bull; DAX</span></div>
+            <h3>Amazon E-Commerce Sales &amp; Product Performance</h3>
+            <p>3-page interactive report with Sales/Units bookmark toggles, visual product catalog slicers, fulfillment status filters, and regional revenue breakdowns.</p>
+          </div>
+          <div class="card-footer">
+            <a href="https://github.com/SH-AH-RU-KH" target="_blank" rel="noopener" class="btn">View GitHub Repo</a>
+            <button class="btn" onclick="openModal('amazon')">Technical Specs</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- POWER BI EXEC SUMMARY -->
+      <article class="project-card" data-category="powerbi">
+        <div class="thumb-wrap">
+          <img src="images/executive-summary-powerbi.png" alt="Power BI Executive Summary" onerror="this.style.display='none'" />
+          <div class="svg-fallback">
+            <svg viewBox="0 0 240 90" fill="none">
+              <path d="M25 68 Q75 20 125 45 T215 20" stroke="#eab308" stroke-width="4" fill="none"/>
+              <circle cx="125" cy="45" r="5" fill="#eab308"/>
+              <circle cx="215" cy="20" r="5" fill="#eab308"/>
+            </svg>
+            <span>Custom JSON Theme &amp; Navigators</span>
+          </div>
+        </div>
+        <div class="card-content">
+          <div>
+            <div class="badge-row"><span class="badge powerbi">Power BI</span></div>
+            <h3>Executive Summary &amp; KPI Performance Report</h3>
+            <p>Multi-page BI deliverable engineered with custom JSON themes, DAX variance logic, interactive bookmark states, and dedicated page navigation.</p>
+          </div>
+          <div class="card-footer">
+            <a href="https://github.com/SH-AH-RU-KH" target="_blank" rel="noopener" class="btn">View Project</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- EXCEL COFFEE SALES -->
+      <article class="project-card" data-category="excel">
+        <div class="thumb-wrap">
+          <img src="images/coffee-sales-excel.png" alt="Coffee Sales Excel Dashboard" onerror="this.style.display='none'" />
+          <div class="svg-fallback">
+            <svg viewBox="0 0 240 90" fill="none">
+              <rect x="25" y="20" width="190" height="14" rx="4" fill="#16a34a" opacity="0.25"/>
+              <rect x="25" y="40" width="145" height="14" rx="4" fill="#16a34a" opacity="0.6"/>
+              <rect x="25" y="60" width="170" height="14" rx="4" fill="#16a34a"/>
+            </svg>
+            <span>Dynamic PivotTables &amp; Slicers</span>
+          </div>
+        </div>
+        <div class="card-content">
+          <div>
+            <div class="badge-row"><span class="badge excel">Microsoft Excel</span></div>
+            <h3>Interactive Coffee Sales Analytics Dashboard</h3>
+            <p>Dynamic Excel reporting suite combining PivotTables, timeline controls, and multi-attribute slicers to monitor revenue growth and product mix.</p>
+          </div>
+          <div class="card-footer">
+            <a href="https://github.com/SH-AH-RU-KH" target="_blank" rel="noopener" class="btn">View Project</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- CREDENTIALS -->
+    <div class="section-header">
+      <h2>Verified Certifications &amp; Training</h2>
+    </div>
+    <section class="creds-grid">
+      <div class="cred-card">
+        <small>Karachi.AI</small>
+        <h4>Certified Visualization Expert (CVE)</h4>
+        <p>16-week intensive data visualization &amp; storytelling program.</p>
+      </div>
+      <div class="cred-card">
+        <small>Coursera &bull; Google</small>
+        <h4>Google Data Analytics Certificate</h4>
+        <p>Full specialization covering SQL, R, spreadsheets, and BI workflows.</p>
+      </div>
+      <div class="cred-card">
+        <small>UC Davis</small>
+        <h4>Data Visualization with Tableau</h4>
+        <p>5-course specialization in visual design, dashboards, and storytelling.</p>
+      </div>
+      <div class="cred-card">
+        <small>Udemy &bull; Karachi.AI</small>
+        <h4>Practical SQL (Beginner to Advanced)</h4>
+        <p>Relational querying, joins, aggregations, and analytical SQL.</p>
+      </div>
+    </section>
   </main>
 
   <footer>
-    Built with GitHub Pages &bull; Muhammad Shahrukh Uddin
+    <div class="container">
+      Muhammad Shahrukh Uddin &bull; Data Analyst Portfolio &bull; Hosted on GitHub Pages
+    </div>
   </footer>
 
+  <!-- CASE STUDY MODAL -->
+  <dialog id="caseModal">
+    <h3 id="modalTitle">Project Details</h3>
+    <p id="modalDesc"></p>
+    <ul id="modalBullets"></ul>
+    <button class="btn primary" onclick="document.getElementById('caseModal').close()">Close</button>
+  </dialog>
+
+  <script>
+    // Theme toggle with local storage memory
+    const root = document.documentElement;
+    const toggleBtn = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('portfolio-theme') || 'light';
+    root.setAttribute('data-theme', savedTheme);
+    toggleBtn.textContent = savedTheme === 'dark' ? 'Light Mode' : 'Dark Mode';
+
+    toggleBtn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('portfolio-theme', next);
+      toggleBtn.textContent = next === 'dark' ? 'Light Mode' : 'Dark Mode';
+    });
+
+    // Category filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.project-card');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          card.classList.toggle('hidden', filter !== 'all' && card.dataset.category !== filter);
+        });
+      });
+    });
+
+    // Case study modal data
+    const modalData = {
+      callops: {
+        title: 'Executive Call Operations & Revenue Risk',
+        desc: 'Designed to give operations managers immediate visibility into outbound call efficiency and revenue leakage.',
+        bullets: [
+          'Structured visual hierarchy around conversion funnel drop-offs and high-risk call windows.',
+          'Built interactive parameter controls to compare shift-level performance and recovery targets.',
+          'Published publicly on Tableau Public for interactive exploration.'
+        ]
+      },
+      amazon: {
+        title: 'Amazon E-Commerce Sales & Product Performance',
+        desc: 'A 3-page Power BI analytical report built with clean star-schema modeling and interactive UX controls.',
+        bullets: [
+          'Page 1 (Executive Overview): Sales vs. Units Sold bookmark toggle, visual product card slicers, and fulfillment filters.',
+          'Page 2 & 3: Product-level profitability matrix and regional sales distribution.',
+          'Uses custom DAX measures for dynamic KPI cards and conditional visual formatting.'
+        ]
+      }
+    };
+
+    function openModal(key) {
+      const item = modalData[key];
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalDesc').textContent = item.desc;
+      const ul = document.getElementById('modalBullets');
+      ul.innerHTML = item.bullets.map(b => `<li>${b}</li>`).join('');
+      document.getElementById('caseModal').showModal();
+    }
+  </script>
 </body>
 </html>
